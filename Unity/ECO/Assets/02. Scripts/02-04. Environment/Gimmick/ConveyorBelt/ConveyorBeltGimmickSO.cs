@@ -7,12 +7,12 @@ public class ConveyorBeltGimmickSO : TerrainGimmickBaseSO
     [SerializeField]
     private EConveyorBeltDirection _direction;
 
-    [Tooltip("벨트가 미는 추가 속도. 벨트 위에서 걸을 때 더해지는 값과 점프할 때 공중으로 한 번 넘어가는 값, 옆면에 붙어 벽타기 하는 동안 세로로 더해지는 값도 이 값이다. 음수면 반대쪽으로 민다.")]
+    [Tooltip("쓰지 않는 칸. 벨트가 미는 속도는 지형 엔트리의 Belt Speed에서 벨트마다 정한다.")]
     [SerializeField]
     private float _speed;
 
     public override TerrainGimmickBase CreateGimmick(TerrainGimmickEntry entry)
     {
-        return new ConveyorBeltGimmick(ActivationType, IsInverted, _direction, _speed);
+        return new ConveyorBeltGimmick(ActivationType, IsInverted, _direction, entry.BeltSpeed);
     }
 }
