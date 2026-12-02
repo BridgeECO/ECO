@@ -4,6 +4,9 @@ using UnityEngine;
 [CustomPropertyDrawer(typeof(TerrainGimmickEntry))]
 public class TerrainGimmickEntryDrawer : PropertyDrawer
 {
+    // 드로어가 GUIContent 라벨을 직접 주면 필드의 [Tooltip]이 뜨지 않아 툴팁을 여기서 넘긴다.
+    private const string BELT_SPEED_TOOLTIP = "벨트가 미는 추가 속도. 벨트 위에서 걸을 때 더해지는 값과 점프할 때 공중으로 한 번 넘어가는 값, 옆면에 붙어 벽타기 하는 동안 세로로 더해지는 값도 이 값이다. 음수면 반대쪽으로 민다.";
+
     public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
     {
         EditorGUI.BeginProperty(position, label, property);
@@ -12,6 +15,7 @@ public class TerrainGimmickEntryDrawer : PropertyDrawer
         SerializedProperty changeSpriteProperty = property.FindPropertyRelative("_changeSprite");
         SerializedProperty moveSpeedProperty = property.FindPropertyRelative("_moveSpeed");
         SerializedProperty waypointsProperty = property.FindPropertyRelative("_waypoints");
+        SerializedProperty beltSpeedProperty = property.FindPropertyRelative("_beltSpeed");
 
         float lineHeight = EditorGUIUtility.singleLineHeight;
         float spacing = EditorGUIUtility.standardVerticalSpacing;
@@ -34,6 +38,13 @@ public class TerrainGimmickEntryDrawer : PropertyDrawer
             float waypointsHeight = EditorGUI.GetPropertyHeight(waypointsProperty, true);
             currentRect.height = waypointsHeight;
             EditorGUI.PropertyField(currentRect, waypointsProperty, new GUIContent("Waypoints"), true);
+        }
+
+        if (IsConveyorBeltGimmick(gimmickDataProperty))
+        {
+            currentRect.y += currentRect.height + spacing;
+            currentRect.height = lineHeight;
+            EditorGUI.PropertyField(currentRect, beltSpeedProperty, new GUIContent("Belt Speed", BELT_SPEED_TOOLTIP));
         }
 
         EditorGUI.EndProperty();
@@ -59,6 +70,11 @@ public class TerrainGimmickEntryDrawer : PropertyDrawer
             height += lineHeight + spacing;
             height += EditorGUI.GetPropertyHeight(waypointsProperty, true) + spacing;
         }
+
+        if (IsConveyorBeltGimmick(gimmickDataProperty))
+        {
+            height += lineHeight + spacing;
+        }
         return height;
     }
 
@@ -80,5 +96,15 @@ public class TerrainGimmickEntryDrawer : PropertyDrawer
         }
 
         return gimmickDataProperty.objectReferenceValue is PathMoveTerrainGimmickSO;
+    }
+
+    private bool IsConveyorBeltGimmick(SerializedProperty gimmickDataProperty)
+    {
+        if (gimmickDataProperty.objectReferenceValue == null)
+        {
+            return false;
+        }
+
+        return gimmickDataProperty.objectReferenceValue is ConveyorBeltGimmickSO;
     }
 }
