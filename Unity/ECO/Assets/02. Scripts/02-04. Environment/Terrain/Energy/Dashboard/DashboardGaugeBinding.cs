@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 /// <summary>
 /// 계기판에서 선의 펄스와 막대를 잇는다. 펄스마다 꼬리와 머리를 가장 긴 경로 거리에 대한 비율로 바꿔 막대에 그린다.
@@ -29,7 +30,7 @@ public class DashboardGaugeBinding
     {
         IReadOnlyList<EnergySegment> pulses = _line.Segments;
         float maxDistance = _line.TotalDistance;
-        bool isMoving = IsAnyPulseMoving(pulses, maxDistance);
+        bool isMoving = IsAnyPulseMoving(pulses);
         if (pulses.Count == _drawnPulseCount && !isMoving && !_wasMoving)
         {
             return;
@@ -43,17 +44,22 @@ public class DashboardGaugeBinding
             return;
         }
 
+        // 지형에 막힌 펄스는 막대도 에너지가 실제로 닿은 곳에서 멈추고, 꼬리가 그곳을 넘으면 빈 막대가 된다.
+        IReadOnlyList<EnergyLineBranchPath> paths = _line.Graph.Paths;
         for (int i = 0; i < pulses.Count; i++)
         {
-            _gauge.SetPulse(i, pulses[i].TailDistance / maxDistance, pulses[i].HeadDistance / maxDistance);
+            float reach = EnergySegmentReach.GetReach(pulses[i], paths);
+            float tail = Mathf.Min(pulses[i].TailDistance, reach);
+            _gauge.SetPulse(i, tail / maxDistance, reach / maxDistance);
         }
     }
 
-    private bool IsAnyPulseMoving(IReadOnlyList<EnergySegment> pulses, float maxDistance)
+    private bool IsAnyPulseMoving(IReadOnlyList<EnergySegment> pulses)
     {
+        IReadOnlyList<EnergyLineBranchPath> paths = _line.Graph.Paths;
         for (int i = 0; i < pulses.Count; i++)
         {
-            if (pulses[i].HeadDistance < maxDistance || pulses[i].IsCuttingOff)
+            if (!EnergySegmentReach.IsSettled(pulses[i], paths) || pulses[i].IsCuttingOff)
             {
                 return true;
             }

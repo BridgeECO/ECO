@@ -21,7 +21,7 @@ public class EnergyOrbDrawer
         {
             for (int b = 0; b < paths.Count; b++)
             {
-                DrawOnBranch(segments[s], b, paths[b]);
+                DrawOnBranch(segments[s], paths, b);
             }
         }
 
@@ -44,14 +44,16 @@ public class EnergyOrbDrawer
 
     // 분기점에서는 부모 분기에만 두고, 머리가 분기점을 넘어선 뒤부터 자식 분기에도 둔다.
     // 가득 채운 선은 머리가 이미 모든 분기 끝에 있으므로 에너지구가 생기지 않는다.
-    private void DrawOnBranch(EnergySegment segment, int branchIndex, EnergyLineBranchPath path)
+    // 지형에 막힌 경로는 그 프레임부터 에너지구를 두지 않아 다음 정리에서 바로 반납된다.
+    private void DrawOnBranch(EnergySegment segment, IReadOnlyList<EnergyLineBranchPath> paths, int branchIndex)
     {
-        float headDistance = segment.HeadDistance;
-        if (headDistance <= path.StartDistance || path.EndDistance <= headDistance)
+        if (!EnergySegmentReach.IsOrbAlive(segment, paths, branchIndex))
         {
             return;
         }
 
+        EnergyLineBranchPath path = paths[branchIndex];
+        float headDistance = segment.HeadDistance;
         EnergyOrbSlot slot = GetOrAcquireSlot(segment, branchIndex);
         if (slot is null)
         {
