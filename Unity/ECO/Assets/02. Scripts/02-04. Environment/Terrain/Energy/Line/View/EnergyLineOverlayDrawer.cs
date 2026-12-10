@@ -22,7 +22,7 @@ public class EnergyLineOverlayDrawer
         {
             for (int b = 0; b < paths.Count; b++)
             {
-                DrawOnBranch(segments[s], b, paths[b]);
+                DrawOnBranch(segments[s], b, paths[b], EnergySegmentReach.GetHeadOnPath(segments[s], paths, b));
             }
         }
 
@@ -43,10 +43,11 @@ public class EnergyLineOverlayDrawer
         }
     }
 
-    private void DrawOnBranch(EnergySegment segment, int branchIndex, EnergyLineBranchPath path)
+    // 지형에 막힌 경로는 머리 대신 막힌 곳까지만 채운다.
+    private void DrawOnBranch(EnergySegment segment, int branchIndex, EnergyLineBranchPath path, float headOnPath)
     {
         float localStart = Mathf.Max(segment.TailDistance, path.StartDistance) - path.StartDistance;
-        float localEnd = Mathf.Min(segment.HeadDistance, path.EndDistance) - path.StartDistance;
+        float localEnd = headOnPath - path.StartDistance;
         if (localEnd <= localStart)
         {
             return;
