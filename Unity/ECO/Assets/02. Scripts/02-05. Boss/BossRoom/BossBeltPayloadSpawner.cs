@@ -77,8 +77,7 @@ public class BossBeltPayloadSpawner : MonoBehaviour
             return;
         }
 
-        if (!BossBeltConveyorSettings.TryRead(_conveyorTerrainObject, this,
-                out _isMovingRight, out _moveSpeed))
+        if (!BossBeltConveyorSettings.TryRead(_conveyorTerrainObject, this, out _isMovingRight, out _moveSpeed))
         {
             _isSpawningEnabled = false;
             return;

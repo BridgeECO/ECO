@@ -21,7 +21,8 @@ public class BossChasingCharacter : BossBase
     private BossChaseAudioController _chaseAudioController;
     private BossGroggyTimer _groggyTimer;
     private BossBattleTerrainController _terrainController;
-    private bool _isLeft;
+
+    public bool CanStartFloorTransition => CurrentState == EBossState.Groggy && !_transitionMover.IsSequenceRunning;
     protected override void Awake()
     {
         base.Awake();
@@ -85,14 +86,10 @@ public class BossChasingCharacter : BossBase
         {
             _groggyTimer.Cancel();
         }
-        if (newState == EBossState.Chasing)
-        {
-            SetFlip(_isLeft);
-            _isLeft = !_isLeft;
-        }
-        else if (newState == EBossState.Groggy)
+        if (newState == EBossState.Groggy)
         {
             StartGroggyTimerAsync().Forget();
+            _terrainController.CurrentFloorData?.Floor?.TryStartPendingTransition();
         }
         if (newState != EBossState.Chasing && newState != EBossState.Berserk)
         {
@@ -112,8 +109,7 @@ public class BossChasingCharacter : BossBase
         _terrainController.Reset();
         _rigidbody.position = ResetPosition;
         _rigidbody.linearVelocity = Vector2.zero;
-        _isLeft = false;
-        SetFlip(false);
+        SetFlipByHorizontalDirection(1f);
     }
     public async UniTask TransitionFloorAsync(
         Transform startPoint,
@@ -121,16 +117,21 @@ public class BossChasingCharacter : BossBase
         float jumpHeight,
         CancellationToken cancellationToken)
     {
-        _groggyTimer.Cancel();
-        ChangeState(EBossState.ReadyToJump);
-        using CancellationTokenSource linkedCts = CancellationTokenSource.CreateLinkedTokenSource(
-            cancellationToken,
-            this.GetCancellationTokenOnDestroy());
+        if (!_transitionMover.TryStartSequence())
+        {
+            return;
+        }
         try
         {
+            _groggyTimer.Cancel();
+            ChangeState(EBossState.ReadyToJump);
+            using CancellationTokenSource linkedCts = CancellationTokenSource.CreateLinkedTokenSource(
+                cancellationToken,
+                this.GetCancellationTokenOnDestroy());
+            SetFlipByHorizontalDirection(startPoint.position.x - transform.position.x);
             await _transitionMover.MoveToPointAsync(startPoint.position, BossData.CatchUpSpeed, linkedCts.Token);
             ChangeState(EBossState.Jumping);
-            SetFlip(endPoint.position.x < startPoint.position.x);
+            SetFlipByHorizontalDirection(endPoint.position.x - startPoint.position.x);
             SoundManager.Instance.PlaySfxOnSource(ESfxClip.SE_TB_Jump, SfxAudioSource);
             await _transitionMover.JumpAsync(startPoint.position, endPoint.position, jumpHeight, BossData.JumpSpeed, linkedCts.Token);
             SoundManager.Instance.PlaySfxOnSource(ESfxClip.SE_TB_Land, SfxAudioSource);
@@ -148,6 +149,7 @@ public class BossChasingCharacter : BossBase
         finally
         {
             _transitionMover.Cancel();
+            _transitionMover.FinishSequence();
         }
     }
     private void ProcessChase()
@@ -165,15 +167,14 @@ public class BossChasingCharacter : BossBase
 
         _chaseAudioController.RefreshChase(CurrentSpeed);
         _pathFollower.Tick(transform.position, CurrentSpeed);
+        SetFlipByHorizontalDirection(_rigidbody.linearVelocity.x);
     }
-
     private void SetPhysicsState()
     {
         _rigidbody.linearVelocity = Vector2.zero;
         _rigidbody.bodyType = RigidbodyType2D.Kinematic;
         _collider.isTrigger = true;
     }
-
     private async UniTask StartGroggyTimerAsync()
     {
         FloorData floorData = _terrainController.CurrentFloorData;
@@ -185,7 +186,7 @@ public class BossChasingCharacter : BossBase
         bool hasCompleted = await _groggyTimer.WaitAsync(
             floorData.GroggyDuration,
             this.GetCancellationTokenOnDestroy());
-        if (hasCompleted && floorData.Floor != null)
+        if (hasCompleted && CurrentState == EBossState.Groggy && floorData == _terrainController.CurrentFloorData && floorData.Floor != null)
         {
             floorData.Floor.StartTransition();
         }
