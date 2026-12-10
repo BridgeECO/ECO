@@ -7,8 +7,14 @@ public class EnergySegmentController
 
     // 스위치를 조작할 때마다 세그먼트가 생기므로, 다 쓴 인스턴스를 모아 두었다가 재사용한다.
     private Stack<EnergySegment> _segmentPool = new Stack<EnergySegment>();
+    private int _pathCount;
 
     public IReadOnlyList<EnergySegment> ActiveSegments => _activeSegments;
+
+    public void Init(int pathCount)
+    {
+        _pathCount = pathCount;
+    }
 
     public void StartNewSegment()
     {
@@ -75,6 +81,9 @@ public class EnergySegmentController
         segment.HeadDistance = headDistance;
         segment.TailDistance = 0f;
         segment.IsCuttingOff = false;
+
+        // 가득 채운 채 시작하는 펄스는 머리가 이미 끝에 있어 검사할 구간이 남지 않는다.
+        segment.InitPaths(_pathCount, headDistance);
         return segment;
     }
 

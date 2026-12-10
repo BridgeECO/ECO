@@ -65,6 +65,17 @@ public class EnergyLineGraph
         return false;
     }
 
+    // 가장 긴 경로 사슬 중 먼저 막힌 경로가 있으면 거기서 멈춘다. 조상이 갈림점 앞에서 막혔어도 그 거리가 가장 작아 함께 걸린다.
+    public float GetHeadOnLongestPath(EnergySegment segment)
+    {
+        float headDistance = segment.HeadDistance;
+        for (int i = 0; i < _longestChain.Count; i++)
+        {
+            headDistance = Mathf.Min(headDistance, segment.PathLimits[_longestChain[i]]);
+        }
+        return headDistance;
+    }
+
     // 계기판처럼 선이 지나는 코어를 차례대로 다룰 때 쓴다. 메인 경로, 분기 순서이고 경로 안에서는 노드 순서다.
     public void CollectCoreNodes(List<EnergyPathNode> coreNodes)
     {
