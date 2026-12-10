@@ -20,7 +20,8 @@ public class BossFloorTransition : MonoBehaviour
     [SerializeField]
     private float _jumpHeight;
 
-    private bool _hasTriggered = false;
+    private bool _hasPendingRequest;
+    private bool _isTransitionStarted;
 
     private void Start()
     {
@@ -31,7 +32,7 @@ public class BossFloorTransition : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (_hasTriggered || !other.CompareTag(nameof(ETags.Player)))
+        if (!other.CompareTag(nameof(ETags.Player)))
         {
             return;
         }
@@ -41,34 +42,57 @@ public class BossFloorTransition : MonoBehaviour
 
     public void StartTransition()
     {
-        if (_hasTriggered)
+        if (_isTransitionStarted)
         {
             return;
         }
 
-        if (_boss == null)
+        if (!_hasPendingRequest)
         {
-            Debug.LogError($"[{nameof(BossFloorTransition)}] Boss reference is missing.", this);
+            if (_boss == null)
+            {
+                _boss = BossManager.Instance.GetBoss(_targetBossType) as BossChasingCharacter;
+            }
+
+            if (_boss == null)
+            {
+                Debug.LogError($"[{nameof(BossFloorTransition)}] Boss reference is missing.", this);
+                return;
+            }
+
+            if (_jumpStartPoint == null || _jumpEndPoint == null)
+            {
+                Debug.LogError($"[{nameof(BossFloorTransition)}] Jump points are missing.", this);
+                return;
+            }
+
+            _hasPendingRequest = true;
+        }
+
+        TryStartPendingTransition();
+    }
+
+    public void ResetFloorTransition()
+    {
+        _hasPendingRequest = false;
+        _isTransitionStarted = false;
+    }
+
+    public void TryStartPendingTransition()
+    {
+        if (!_hasPendingRequest || _isTransitionStarted || _boss == null || !_boss.CanStartFloorTransition)
+        {
             return;
         }
 
-        if (_jumpStartPoint == null || _jumpEndPoint == null)
-        {
-            Debug.LogError($"[{nameof(BossFloorTransition)}] Jump points are missing.", this);
-            return;
-        }
-
-        _hasTriggered = true;
+        _hasPendingRequest = false;
+        _isTransitionStarted = true;
         CancellationToken cancellationToken = this.GetCancellationTokenOnDestroy();
         _boss.TransitionFloorAsync(
             _jumpStartPoint,
             _jumpEndPoint,
             _jumpHeight,
             cancellationToken).Forget();
-    }
-    public void ResetFloorTransition()
-    {
-        _hasTriggered = false;
     }
 
     private void OnDrawGizmos()

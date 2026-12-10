@@ -154,11 +154,11 @@ public abstract class BossBase : MonoBehaviour
         SoundManager.Instance.StopBgm();
     }
 
-    protected void SetFlip(bool isLeft)
+    protected void SetFlipByHorizontalDirection(float horizontalDirection)
     {
-        if (_spriteRenderer != null)
+        if (Mathf.Abs(horizontalDirection) > 0.001f && _spriteRenderer != null)
         {
-            _spriteRenderer.flipX = isLeft;
+            _spriteRenderer.flipX = horizontalDirection < 0f;
         }
     }
 
