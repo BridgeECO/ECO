@@ -1138,6 +1138,7 @@ GameObject:
   - component: {fileID: 994375966}
   - component: {fileID: 994375967}
   - component: {fileID: 994375969}
+  - component: {fileID: 994375970}
   m_Layer: 5
   m_Name: LayoutGroup_Vertical_Buttons
   m_TagString: Untagged
@@ -1228,6 +1229,36 @@ MonoBehaviour:
   - TargetButton: {fileID: 1780700240}
   - TargetButton: {fileID: 1139542264}
   - TargetButton: {fileID: 1632197661}
+--- !u!114 &994375970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 994375963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ce333f6b8f216b46ba537d02aef0ffa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rect16x9:
+    serializedVersion: 2
+    x: 710
+    y: 580
+    width: 500
+    height: 400
+  _rect4x3:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 0
+    height: 0
+  _rect21x9:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 0
+    height: 0
 --- !u!114 &1139542264 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4479186020289385418, guid: 829a7002359e1bb448ba8c1948d384d1, type: 3}
@@ -1416,6 +1447,7 @@ GameObject:
   - component: {fileID: 1318444080}
   - component: {fileID: 1318444082}
   - component: {fileID: 1318444081}
+  - component: {fileID: 1318444083}
   m_Layer: 5
   m_Name: Image_TitleLogo
   m_TagString: Untagged
@@ -1480,6 +1512,36 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1318444079}
   m_CullTransparentMesh: 1
+--- !u!114 &1318444083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1318444079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ce333f6b8f216b46ba537d02aef0ffa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rect16x9:
+    serializedVersion: 2
+    x: 626
+    y: 70
+    width: 668
+    height: 484
+  _rect4x3:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 0
+    height: 0
+  _rect21x9:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 0
+    height: 0
 --- !u!1001 &1379598675
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2262,7 +2324,7 @@ MonoBehaviour:
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 1
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
