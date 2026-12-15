@@ -24,7 +24,7 @@ public class UI_SettingsTab_Graphics : UI_SettingsTabBase
     [Foldout("Config")]
     [Header("해상도 목록")]
     [SerializeField]
-    private List<string> _resolutionOptions = new List<string> { "1280 * 720", "1920 * 1080", "2560 * 1440", "3840 * 2160" };
+    private List<string> _resolutionOptions = new List<string> { "1440 * 1080", "1920 * 1080", "2560 * 1080" };
 
     [Header("디스플레이 모드 목록")]
     [SerializeField]
@@ -44,7 +44,8 @@ public class UI_SettingsTab_Graphics : UI_SettingsTabBase
     private float _currentContrast;
 
     // PlayerPrefs 키
-    private const string PrefKey_Resolution = "Settings_Graphics_Resolution";
+    // 목록이 16:9 네 개에서 세 화면 비율로 바뀌어, 옛 키의 인덱스는 다른 해상도를 가리키므로 키 이름을 바꿔 읽지 않는다.
+    private const string PrefKey_Resolution = "Settings_Graphics_ResolutionByAspect";
     private const string PrefKey_DisplayMode = "Settings_Graphics_DisplayMode";
     private const string PrefKey_ScreenShaking = "Settings_Graphics_ScreenShaking";
     private const string PrefKey_Brightness = "Settings_Graphics_Brightness";
