@@ -76,7 +76,7 @@ public class StartChasingCinematic : BossCinematicBase
                 return;
             }
 
-            boss.StartChase();
+            boss.StartBattleChase();
             await boss.WaitForStateAsync(EBossState.Chasing, linkedToken);
         }
         catch (OperationCanceledException)
@@ -115,6 +115,6 @@ public class StartChasingCinematic : BossCinematicBase
         }
 
         ActivateEnergyLines();
-        boss.StartChase();
+        boss.StartBattleChase();
     }
 }

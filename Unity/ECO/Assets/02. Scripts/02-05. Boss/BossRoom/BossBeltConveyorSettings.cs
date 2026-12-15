@@ -23,7 +23,7 @@ public static class BossBeltConveyorSettings
                 continue;
             }
 
-            float conveyorSpeed = conveyorData.Speed;
+            float conveyorSpeed = entries[i].BeltSpeed;
             bool isClockwise = conveyorData.Direction == EConveyorBeltDirection.Clockwise;
             isMovingRight = isClockwise == (conveyorSpeed >= 0f);
             moveSpeed = Mathf.Abs(conveyorSpeed);

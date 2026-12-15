@@ -56,11 +56,11 @@ public class BossChasingCharacter : BossBase
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (CurrentState == EBossState.Idle)
+        if (CurrentState == EBossState.Idle || IsFrozen || IsResetting)
         {
             return;
         }
-        if (other.CompareTag(nameof(ETags.Player)) && !IsResetting)
+        if (other.CompareTag(nameof(ETags.Player)))
         {
             EventManager.Instance.BroadcastEvent(EEventType.PlayerDied);
         }
