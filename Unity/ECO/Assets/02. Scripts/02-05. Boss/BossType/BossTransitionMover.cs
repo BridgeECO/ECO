@@ -7,11 +7,30 @@ public sealed class BossTransitionMover
     private readonly Rigidbody2D _rigidbody;
     private readonly Transform _transform;
     private CancellationTokenSource _actionCts;
+    private bool _isSequenceRunning;
+
+    public bool IsSequenceRunning => _isSequenceRunning;
 
     public BossTransitionMover(Rigidbody2D rigidbody, Transform transform)
     {
         _rigidbody = rigidbody;
         _transform = transform;
+    }
+
+    public bool TryStartSequence()
+    {
+        if (_isSequenceRunning)
+        {
+            return false;
+        }
+
+        _isSequenceRunning = true;
+        return true;
+    }
+
+    public void FinishSequence()
+    {
+        _isSequenceRunning = false;
     }
 
     public async UniTask MoveToPointAsync(Vector3 targetPosition, float speed, CancellationToken cancellationToken)
