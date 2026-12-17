@@ -1,5 +1,6 @@
 using Cysharp.Threading.Tasks;
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
 using UnityEngine.UI;
@@ -121,7 +122,7 @@ public class EnergyLineTracker : MonoBehaviour
         }
     }
 
-    // HeadDistance가 TotalDistance에 도달할 때까지 매 프레임 폴링한다.
+    // 가장 최근 펄스의 에너지구가 모든 경로 끝에 닿거나 지형에 막혀 사라질 때까지 매 프레임 폴링한다.
     // 세그먼트가 예기치 않게 소멸된 경우에도 무한 대기를 방지한다.
     private async UniTask WaitForSegmentToReachEndAsync(EnergyLine targetLine, CancellationToken ct)
     {
@@ -132,12 +133,13 @@ public class EnergyLineTracker : MonoBehaviour
                 break;
             }
 
-            if (!targetLine.TryGetSegmentHeadDistance(out float headDistance))
+            IReadOnlyList<EnergySegment> segments = targetLine.Segments;
+            if (segments.Count == 0)
             {
                 break;
             }
 
-            if (headDistance >= targetLine.TotalDistance)
+            if (EnergySegmentReach.IsSettled(segments[segments.Count - 1], targetLine.Graph.Paths))
             {
                 break;
             }

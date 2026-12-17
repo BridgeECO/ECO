@@ -33,6 +33,7 @@ public class BossTrigger : MonoBehaviour, IResettable
     private BossCinematicBase _cinematicSequence;
 
     private bool _hasTriggered = false;
+    private CancellationTokenSource _cinematicCts;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -49,6 +50,11 @@ public class BossTrigger : MonoBehaviour, IResettable
         {
             ExecuteAction(null);
         }
+    }
+
+    private void OnDisable()
+    {
+        CancelCinematic();
     }
 
     private void ExecuteAction(Transform playerTransform)
@@ -69,26 +75,20 @@ public class BossTrigger : MonoBehaviour, IResettable
 
         _hasTriggered = true;
 
-        CancellationToken triggerToken = this.GetCancellationTokenOnDestroy();
-        CancellationToken bossToken = _targetBoss.GetCancellationTokenOnDestroy();
-        StartCinematic(_targetBoss, triggerToken, bossToken).Forget();
+        _cinematicCts = CancellationTokenSource.CreateLinkedTokenSource(
+            this.GetCancellationTokenOnDestroy(), _targetBoss.GetCancellationTokenOnDestroy());
+        StartCinematic(_targetBoss, _cinematicCts).Forget();
     }
 
     private async UniTask StartCinematic(
         BossBase boss,
-        CancellationToken triggerToken,
-        CancellationToken bossToken)
+        CancellationTokenSource cinematicCts)
     {
-        using CancellationTokenSource linkedCts = CancellationTokenSource.CreateLinkedTokenSource(
-            triggerToken,
-            bossToken);
-        CancellationToken cancellationToken = linkedCts.Token;
-
         try
         {
             if (_cinematicSequence != null)
             {
-                await _cinematicSequence.PlayCinematicAsync(boss, cancellationToken);
+                await _cinematicSequence.PlayCinematicAsync(boss, cinematicCts.Token);
             }
             else
             {
@@ -97,6 +97,15 @@ public class BossTrigger : MonoBehaviour, IResettable
         }
         catch (OperationCanceledException)
         {
+        }
+        finally
+        {
+            if (ReferenceEquals(_cinematicCts, cinematicCts))
+            {
+                _cinematicCts = null;
+            }
+
+            cinematicCts.Dispose();
         }
     }
 
@@ -118,9 +127,17 @@ public class BossTrigger : MonoBehaviour, IResettable
 
     public void ResetState()
     {
+        CancelCinematic();
         if (_isResettable)
         {
             _hasTriggered = false;
         }
+    }
+
+    private void CancelCinematic()
+    {
+        CancellationTokenSource cinematicCts = _cinematicCts;
+        _cinematicCts = null;
+        cinematicCts?.Cancel();
     }
 }

@@ -32,6 +32,7 @@ public abstract class BossBase : MonoBehaviour
     private bool _isFrozen;
     private SpriteRenderer _spriteRenderer;
     private BossChaseSpeedResolver _speedResolver;
+    private readonly BossStateWaiter _stateWaiter = new BossStateWaiter();
 
     protected BossDataSO BossData => _bossData;
     protected BossAnimationController AnimationController => _animationController;
@@ -105,6 +106,12 @@ public abstract class BossBase : MonoBehaviour
     public virtual void StopChase() => ChangeState(EBossState.Idle);
     public virtual void StartGroggy() => ChangeState(EBossState.Groggy);
 
+    public void StartBattleChase()
+    {
+        ResetBoss();
+        StartChase();
+    }
+
     public void SetChaseTarget(Transform targetTransform)
     {
         _speedResolver.SetTarget(targetTransform);
@@ -122,6 +129,7 @@ public abstract class BossBase : MonoBehaviour
             return;
         }
         CurrentState = newState;
+        _stateWaiter.NotifyStateEntered(newState);
         OnStateChanged(newState);
         if (newState == EBossState.Chasing)
         {
@@ -154,11 +162,11 @@ public abstract class BossBase : MonoBehaviour
         SoundManager.Instance.StopBgm();
     }
 
-    protected void SetFlip(bool isLeft)
+    protected void SetFlipByHorizontalDirection(float horizontalDirection)
     {
-        if (_spriteRenderer != null)
+        if (Mathf.Abs(horizontalDirection) > 0.001f && _spriteRenderer != null)
         {
-            _spriteRenderer.flipX = isLeft;
+            _spriteRenderer.flipX = horizontalDirection < 0f;
         }
     }
 
@@ -181,16 +189,8 @@ public abstract class BossBase : MonoBehaviour
     protected abstract void OnBossFrozen();
     protected abstract void OnResetBoss();
 
-    public async UniTask WaitForStateAsync(EBossState targetState, CancellationToken cancellationToken)
-    {
-        using CancellationTokenSource linkedCts = CancellationTokenSource.CreateLinkedTokenSource(
-            cancellationToken,
-            this.GetCancellationTokenOnDestroy());
-
-        await UniTask.WaitUntil(
-            () => CurrentState == targetState,
-            cancellationToken: linkedCts.Token);
-    }
+    public UniTask WaitForStateAsync(EBossState targetState, CancellationToken cancellationToken) =>
+        _stateWaiter.WaitAsync(CurrentState, targetState, cancellationToken, this.GetCancellationTokenOnDestroy());
 
     public virtual void PlayShoutSfx()
     {

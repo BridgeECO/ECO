@@ -39,9 +39,15 @@ public class EnergyLine : MonoBehaviour
     [SerializeField]
     private float _splineTension = 1f;
 
+    [Foldout("Project")]
+    [Tooltip("지형이 이 렌더러보다 앞에 그려지면 에너지구를 막습니다. 에너지구 프리팹의 렌더러를 둡니다.")]
+    [SerializeField]
+    private Renderer _blockReferenceRenderer;
+
     private EnergyLineGraph _graph = new EnergyLineGraph();
     private EnergySegmentController _segmentController = new EnergySegmentController();
     private EnergyNodeActivator _nodeActivator = new EnergyNodeActivator();
+    private EnergyLineBlocker _blocker = new EnergyLineBlocker();
 
     public bool UseTracking => _useTracking;
     public bool IsSupplied { get; private set; }
@@ -58,6 +64,7 @@ public class EnergyLine : MonoBehaviour
     private void Update()
     {
         _segmentController.UpdateSegments(Time.deltaTime, _graph.MaxDistance, _energySpeed);
+        _blocker.Refresh(_segmentController.ActiveSegments, _graph.Paths);
         _nodeActivator.Refresh(_segmentController.ActiveSegments);
     }
 
@@ -95,7 +102,7 @@ public class EnergyLine : MonoBehaviour
         _nodeActivator.DeactivateAll();
     }
 
-    // HeadDistance를 가장 긴 경로 위에서 보간하여 현재 에너지 구의 월드 포지션을 반환한다.
+    // 가장 긴 경로 위에서 에너지가 실제로 닿은 곳(막혔으면 막힌 곳)의 월드 포지션을 반환한다.
     public bool TryGetSegmentHeadWorldPosition(out Vector3 worldPos)
     {
         IReadOnlyList<EnergySegment> segments = _segmentController.ActiveSegments;
@@ -105,7 +112,8 @@ public class EnergyLine : MonoBehaviour
             return false;
         }
 
-        return _graph.TrySampleOnLongestPath(segments[segments.Count - 1].HeadDistance, out worldPos);
+        float headDistance = _graph.GetHeadOnLongestPath(segments[segments.Count - 1]);
+        return _graph.TrySampleOnLongestPath(headDistance, out worldPos);
     }
 
     // 에너지 구가 라인 끝에 도달했는지 판별하기 위해 HeadDistance를 직접 반환한다.
@@ -168,5 +176,7 @@ public class EnergyLine : MonoBehaviour
             Debug.LogWarning($"[EnergyLine] {name}의 {_graph.InvalidBranchIndices[i]}번 분기는 분기점이 앞선 경로 위에 없어 무시합니다.", this);
         }
         _nodeActivator.Init(_graph.Paths);
+        _segmentController.Init(_graph.Paths.Count);
+        _blocker.Init(_blockReferenceRenderer);
     }
 }

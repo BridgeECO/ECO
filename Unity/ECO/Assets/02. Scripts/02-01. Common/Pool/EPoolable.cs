@@ -6,4 +6,6 @@ public enum EPoolable
     EnergyOrb,
     DashboardGaugeSegment,
     PlayerHitEffect,
+    BossBeltSpikeObstacle,
+    BossBeltFlatContainer,
 }

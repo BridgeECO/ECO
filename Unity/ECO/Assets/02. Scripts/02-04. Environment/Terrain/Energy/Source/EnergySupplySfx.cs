@@ -54,7 +54,8 @@ public class EnergySupplySfx
         }
     }
 
-    // 공급음은 가장 최근 펄스의 머리가 선 끝에 닿을 때까지, 차단음은 끊긴 펄스가 선에서 모두 빠질 때까지 이어진다.
+    // 공급음은 가장 최근 펄스의 에너지구가 모두 선 끝에 닿거나 지형에 막혀 사라질 때까지,
+    // 차단음은 끊긴 펄스가 선에서 모두 빠질 때까지 이어진다.
     private bool IsAnyLineSpreading()
     {
         for (int i = 0; i < _lines.Count; i++)
@@ -67,7 +68,7 @@ public class EnergySupplySfx
 
             EnergySegment newest = line.Segments[line.Segments.Count - 1];
             bool isSpreading = _isFeeding
-                ? !newest.IsCuttingOff && newest.HeadDistance < line.TotalDistance
+                ? !newest.IsCuttingOff && !EnergySegmentReach.IsSettled(newest, line.Graph.Paths)
                 : newest.IsCuttingOff;
             if (isSpreading)
             {
