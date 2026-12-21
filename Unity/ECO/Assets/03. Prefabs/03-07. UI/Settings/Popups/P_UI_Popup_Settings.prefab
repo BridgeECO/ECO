@@ -76,6 +76,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8379745850457186472}
   - component: {fileID: 6742399606841208724}
+  - component: {fileID: 6436437396968670327}
   m_Layer: 5
   m_Name: LayoutGroup_SettingTab
   m_TagString: Untagged
@@ -99,7 +100,7 @@ RectTransform:
   - {fileID: 7763622817489812341}
   - {fileID: 6518745368277612948}
   - {fileID: 8503712519117957975}
-  m_Father: {fileID: 4705363414994119768}
+  m_Father: {fileID: 2444278174245670850}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -132,6 +133,18 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!225 &6436437396968670327
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2349962896322051416}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2529175153732467871
 GameObject:
   m_ObjectHideFlags: 0
@@ -238,7 +251,7 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
---- !u!1 &5636884118460415536
+--- !u!1 &5140592438381130689
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -246,51 +259,51 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 4705363414994119768}
-  - component: {fileID: 78038966035136200}
-  - component: {fileID: 2221349229050461439}
-  - component: {fileID: 5536003905027065558}
-  - component: {fileID: 5602485674727874193}
-  - component: {fileID: 6824335176899605466}
-  - component: {fileID: 3576279817001842526}
-  - component: {fileID: 7131519634802014493}
-  - component: {fileID: 8746607270474600499}
+  - component: {fileID: 7603748084797117319}
+  - component: {fileID: 4370477153308670910}
+  - component: {fileID: 7758399971993032434}
+  - component: {fileID: 3478701058349955091}
   m_Layer: 5
-  m_Name: P_UI_Popup_Settings
+  m_Name: BackGround
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!224 &4705363414994119768
+--- !u!224 &7603748084797117319
 RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5636884118460415536}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_GameObject: {fileID: 5140592438381130689}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 7093591851084640247}
-  - {fileID: 8379745850457186472}
-  - {fileID: 1320469236767743191}
-  m_Father: {fileID: 0}
+  m_Children: []
+  m_Father: {fileID: 4705363414994119768}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1920, y: 1080}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &78038966035136200
+--- !u!222 &4370477153308670910
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5140592438381130689}
+  m_CullTransparentMesh: 1
+--- !u!114 &7758399971993032434
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5636884118460415536}
+  m_GameObject: {fileID: 5140592438381130689}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
@@ -314,6 +327,60 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!225 &3478701058349955091
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5140592438381130689}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!1 &5636884118460415536
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4705363414994119768}
+  - component: {fileID: 2221349229050461439}
+  - component: {fileID: 5536003905027065558}
+  - component: {fileID: 3576279817001842526}
+  - component: {fileID: 7131519634802014493}
+  - component: {fileID: 8746607270474600499}
+  m_Layer: 5
+  m_Name: P_UI_Popup_Settings
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4705363414994119768
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5636884118460415536}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7603748084797117319}
+  - {fileID: 2444278174245670850}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1920, y: 1080}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2221349229050461439
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -334,46 +401,6 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
---- !u!114 &5602485674727874193
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5636884118460415536}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_HorizontalFit: 0
-  m_VerticalFit: 0
---- !u!114 &6824335176899605466
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5636884118460415536}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Padding:
-    m_Left: 50
-    m_Right: 50
-    m_Top: 50
-    m_Bottom: 50
-  m_ChildAlignment: 4
-  m_Spacing: 0
-  m_ChildForceExpandWidth: 1
-  m_ChildForceExpandHeight: 1
-  m_ChildControlWidth: 1
-  m_ChildControlHeight: 1
-  m_ChildScaleWidth: 0
-  m_ChildScaleHeight: 0
-  m_ReverseArrangement: 0
 --- !u!114 &3576279817001842526
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -445,6 +472,9 @@ MonoBehaviour:
     _exitPolicy: 0
     _reactions:
     - rid: 914377283501293691
+    - rid: 7056404427313774618
+    - rid: 7056404427313774619
+    - rid: 7056404427313774620
   - _label: "\uD31D\uC5C5 \uB2EB\uAE30"
     _isMuted: 0
     _kind: 2
@@ -455,6 +485,9 @@ MonoBehaviour:
     _exitPolicy: 0
     _reactions:
     - rid: 914377283501293692
+    - rid: 7056404427313774621
+    - rid: 7056404427313774622
+    - rid: 7056404427313774623
   _isPlayShowOnEnable: 0
   _previewState: 1
   references:
@@ -463,7 +496,7 @@ MonoBehaviour:
     - rid: 914377283501293691
       type: {class: UI_ScaleReaction, ns: , asm: Assembly-CSharp}
       data:
-        _target: {fileID: 0}
+        _target: {fileID: 5719050807736436087}
         _motion:
           _duration: 0.3
           _delay: 0
@@ -503,7 +536,7 @@ MonoBehaviour:
     - rid: 914377283501293692
       type: {class: UI_ScaleReaction, ns: , asm: Assembly-CSharp}
       data:
-        _target: {fileID: 0}
+        _target: {fileID: 5719050807736436087}
         _motion:
           _duration: 0.2
           _delay: 0
@@ -540,6 +573,326 @@ MonoBehaviour:
         _isUseStartValue: 1
         _scale: {x: 0.5, y: 0.5, z: 0.5}
         _startScale: {x: 1, y: 1, z: 1}
+    - rid: 7056404427313774618
+      type: {class: UI_AlphaReaction, ns: , asm: Assembly-CSharp}
+      data:
+        _target: {fileID: 5140592438381130689}
+        _motion:
+          _duration: 0.6
+          _delay: 0
+          _valueMode: 1
+          _isUseCurve: 0
+          _ease: 6
+          _curve:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 0
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 1
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          _loops: 1
+          _loopType: 1
+          _isIgnoreTimeScale: 1
+        _isUseStartValue: 1
+        _alpha: 1
+        _startAlpha: 0
+    - rid: 7056404427313774619
+      type: {class: UI_AlphaReaction, ns: , asm: Assembly-CSharp}
+      data:
+        _target: {fileID: 7589539374820263876}
+        _motion:
+          _duration: 0.15
+          _delay: 0
+          _valueMode: 1
+          _isUseCurve: 0
+          _ease: 6
+          _curve:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 0
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 1
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          _loops: 1
+          _loopType: 1
+          _isIgnoreTimeScale: 1
+        _isUseStartValue: 1
+        _alpha: 1
+        _startAlpha: 0
+    - rid: 7056404427313774620
+      type: {class: UI_AlphaReaction, ns: , asm: Assembly-CSharp}
+      data:
+        _target: {fileID: 2349962896322051416}
+        _motion:
+          _duration: 0.15
+          _delay: 0
+          _valueMode: 1
+          _isUseCurve: 0
+          _ease: 6
+          _curve:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 0
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 1
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          _loops: 1
+          _loopType: 1
+          _isIgnoreTimeScale: 1
+        _isUseStartValue: 1
+        _alpha: 1
+        _startAlpha: 0
+    - rid: 7056404427313774621
+      type: {class: UI_AlphaReaction, ns: , asm: Assembly-CSharp}
+      data:
+        _target: {fileID: 5140592438381130689}
+        _motion:
+          _duration: 0.6
+          _delay: 0
+          _valueMode: 1
+          _isUseCurve: 0
+          _ease: 6
+          _curve:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 0
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 1
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          _loops: 1
+          _loopType: 1
+          _isIgnoreTimeScale: 1
+        _isUseStartValue: 1
+        _alpha: 0
+        _startAlpha: 1
+    - rid: 7056404427313774622
+      type: {class: UI_AlphaReaction, ns: , asm: Assembly-CSharp}
+      data:
+        _target: {fileID: 7589539374820263876}
+        _motion:
+          _duration: 0.15
+          _delay: 0
+          _valueMode: 1
+          _isUseCurve: 0
+          _ease: 6
+          _curve:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 0
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 1
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          _loops: 1
+          _loopType: 1
+          _isIgnoreTimeScale: 1
+        _isUseStartValue: 1
+        _alpha: 0
+        _startAlpha: 1
+    - rid: 7056404427313774623
+      type: {class: UI_AlphaReaction, ns: , asm: Assembly-CSharp}
+      data:
+        _target: {fileID: 2349962896322051416}
+        _motion:
+          _duration: 0.15
+          _delay: 0
+          _valueMode: 1
+          _isUseCurve: 0
+          _ease: 6
+          _curve:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 0
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 1
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          _loops: 1
+          _loopType: 1
+          _isIgnoreTimeScale: 1
+        _isUseStartValue: 1
+        _alpha: 0
+        _startAlpha: 1
+--- !u!1 &5719050807736436087
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2444278174245670850}
+  - component: {fileID: 3059164915624763212}
+  - component: {fileID: 2747791529905299343}
+  m_Layer: 5
+  m_Name: CanvasGroup_Popup
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2444278174245670850
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5719050807736436087}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7093591851084640247}
+  - {fileID: 8379745850457186472}
+  - {fileID: 1320469236767743191}
+  m_Father: {fileID: 4705363414994119768}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1920, y: 1080}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &3059164915624763212
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5719050807736436087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding:
+    m_Left: 50
+    m_Right: 50
+    m_Top: 50
+    m_Bottom: 50
+  m_ChildAlignment: 4
+  m_Spacing: 0
+  m_ChildForceExpandWidth: 1
+  m_ChildForceExpandHeight: 1
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 1
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
+--- !u!114 &2747791529905299343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5719050807736436087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HorizontalFit: 0
+  m_VerticalFit: 0
 --- !u!1 &5777101736058789554
 GameObject:
   m_ObjectHideFlags: 0
@@ -608,7 +961,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4705363414994119768}
+  m_Father: {fileID: 2444278174245670850}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
@@ -1110,6 +1463,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7093591851084640247}
   - component: {fileID: 6066306785318715236}
+  - component: {fileID: 7844791851724091}
   m_Layer: 5
   m_Name: LayoutGroup_ToggleBox
   m_TagString: Untagged
@@ -1131,7 +1485,7 @@ RectTransform:
   m_Children:
   - {fileID: 2171319275221668388}
   - {fileID: 2712202438616845588}
-  m_Father: {fileID: 4705363414994119768}
+  m_Father: {fileID: 2444278174245670850}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -1164,6 +1518,18 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!225 &7844791851724091
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7589539374820263876}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &8053136082259887321
 GameObject:
   m_ObjectHideFlags: 0
