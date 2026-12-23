@@ -30,6 +30,14 @@ public class UI_Popup_PauseMenu : UI_Popup
     public override async UniTask OpenAsync()
     {
         await base.OpenAsync();
+
+        // 여는 연출 도중 씬 전환(ClearAllPopups)이나 ESC로 이미 닫혔다면 시간을 멈추지 않는다.
+        // 그대로 멈추면 되돌릴 팝업이 없어 timeScale이 0으로 남고, 타이틀 인트로가 끝나지 않는다.
+        if (this == null || !gameObject.activeSelf || IsClosing)
+        {
+            return;
+        }
+
         Time.timeScale = 0f;
         SoundManager.Instance.PlayUiSfx(ESfxClip.SUI_Pause_StartPause);
     }
