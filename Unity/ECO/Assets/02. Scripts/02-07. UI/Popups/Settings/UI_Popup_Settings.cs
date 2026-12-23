@@ -80,6 +80,16 @@ public class UI_Popup_Settings : UI_Popup
         await base.OpenAsync();
     }
 
+    public override void HandleEscape()
+    {
+        if (IsClosing)
+        {
+            return;
+        }
+
+        HandleBack();
+    }
+
     public void SaveUnsavedChanges()
     {
         for (int i = 0; i < _settingTabs.Count; i++)
