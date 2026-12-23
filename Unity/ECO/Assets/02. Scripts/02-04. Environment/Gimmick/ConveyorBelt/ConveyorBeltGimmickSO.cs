@@ -11,6 +11,9 @@ public class ConveyorBeltGimmickSO : TerrainGimmickBaseSO
     [SerializeField]
     private float _speed;
 
+    public EConveyorBeltDirection Direction => _direction;
+    public float Speed => _speed;
+
     public override TerrainGimmickBase CreateGimmick(TerrainGimmickEntry entry)
     {
         return new ConveyorBeltGimmick(ActivationType, IsInverted, _direction, entry.BeltSpeed);
