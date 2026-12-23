@@ -57,6 +57,15 @@ public class UI_Popup_Settings : UI_Popup
         _backButton.onClick.AddListener(OnClick_Back);
     }
 
+    // 저장하지 않고 닫는 모든 경로(ClearAllPopups 포함)가 여기를 지난다.
+    private void OnDisable()
+    {
+        for (int i = 0; i < _settingTabs.Count; i++)
+        {
+            _settingTabs[i].DiscardUnsavedChanges();
+        }
+    }
+
     public override async UniTask OpenAsync()
     {
         int targetIndex = (0 <= _activeTabIndex && _activeTabIndex < _settingTabs.Count) ? _activeTabIndex : 0;
@@ -71,9 +80,20 @@ public class UI_Popup_Settings : UI_Popup
         await base.OpenAsync();
     }
 
-    public override async UniTask CloseAsync()
+    public void SaveUnsavedChanges()
     {
-        await base.CloseAsync();
+        for (int i = 0; i < _settingTabs.Count; i++)
+        {
+            if (_settingTabs[i].HasUnsavedChanges())
+            {
+                _settingTabs[i].SaveTabSettings();
+            }
+        }
+    }
+
+    private bool HasUnsavedChanges()
+    {
+        return _settingTabs.Exists(tab => tab.HasUnsavedChanges());
     }
 
     private void SelectTab(int index, bool playSound = true)
@@ -125,13 +145,10 @@ public class UI_Popup_Settings : UI_Popup
         }
 
         SoundManager.Instance.PlayUiSfx(ESfxClip.SUI_Common_Button);
-        if (0 <= _activeTabIndex && _activeTabIndex < _settingTabs.Count)
+        SaveUnsavedChanges();
+        if (_settingsFeedback != null)
         {
-            _settingTabs[_activeTabIndex].SaveTabSettings();
-            if (_settingsFeedback != null)
-            {
-                _settingsFeedback.Play("변경사항이 적용되었습니다.");
-            }
+            _settingsFeedback.Play("변경사항이 적용되었습니다.");
         }
     }
 
@@ -158,13 +175,7 @@ public class UI_Popup_Settings : UI_Popup
 
     private void HandleBack()
     {
-        bool hasUnsaved = false;
-        if (0 <= _activeTabIndex && _activeTabIndex < _settingTabs.Count)
-        {
-            hasUnsaved = _settingTabs[_activeTabIndex].HasUnsavedChanges();
-        }
-
-        if (hasUnsaved)
+        if (HasUnsavedChanges())
         {
             if (_closeConfirmPopup != null)
             {

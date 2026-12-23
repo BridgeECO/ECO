@@ -26,11 +26,7 @@ public class UI_Popup_Settings_CloseConfirm : UI_Popup_Confirm3Buttons
     protected override void OnAction1()
     {
         base.OnAction1();
-        var targetTab = _settingsPopup.ActiveTab;
-        if (targetTab != null)
-        {
-            targetTab.SaveTabSettings();
-        }
+        _settingsPopup.SaveUnsavedChanges();
         Handler?.ClosePopup(_settingsPopup);
     }
 
