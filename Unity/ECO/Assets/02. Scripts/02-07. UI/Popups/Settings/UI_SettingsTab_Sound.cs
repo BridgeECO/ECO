@@ -41,17 +41,6 @@ public class UI_SettingsTab_Sound : UI_SettingsTabBase
         }
     }
 
-    private void OnDisable()
-    {
-        // 팝업이 닫힐 때(적용 버튼을 누르지 않고 무시했을 경우 등) 원래의 저장된 상태로 복원
-        if (IsDirty)
-        {
-            LoadSavedSettings();
-            ApplySettingsImmediately();
-            IsDirty = false;
-        }
-    }
-
     public override void InitTab()
     {
         if (_isInitialized)
@@ -84,6 +73,12 @@ public class UI_SettingsTab_Sound : UI_SettingsTabBase
         }
 
         _isInitialized = true;
+    }
+
+    protected override void RestoreSavedSettings()
+    {
+        LoadSavedSettings();
+        ApplySettingsImmediately();
     }
 
     private void LoadSavedSettings()

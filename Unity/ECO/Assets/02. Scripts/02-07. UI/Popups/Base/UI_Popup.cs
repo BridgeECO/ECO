@@ -101,6 +101,11 @@ public abstract class UI_Popup : MonoBehaviour
         canvasGroup.blocksRaycasts = true;
     }
 
+    public virtual void HandleEscape()
+    {
+        Handler?.ClosePopup(this);
+    }
+
     public void OnCloseButtonClicked()
     {
         Handler?.ClosePopup(this);

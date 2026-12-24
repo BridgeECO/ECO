@@ -31,6 +31,13 @@ public class UI_SaveSlotPopup : UI_Popup, IKeyboardControllable
         InitSlots();
     }
 
+    // 여는 연출이 끝난 뒤에 갱신하면 그동안 이전 모드의 버튼이 보이고 눌린다. 첫 프레임이 그려지기 전에 맞춘다.
+    private void OnEnable()
+    {
+        _selectedIndex = 0;
+        RefreshAllSlots(_mode);
+    }
+
     // CloseAsync를 거치지 않고 꺼지는 경로에서도 핸들러를 남기지 않는다. 매니저는 파괴된 핸들러만
     // 걸러내므로, 살아 있지만 꺼져 있는 팝업은 그대로 입력을 받아 간다. Pop은 등록 플래그로 멱등이라
     // CloseAsync가 이미 해제했더라도 안전하다.
@@ -62,9 +69,7 @@ public class UI_SaveSlotPopup : UI_Popup, IKeyboardControllable
         {
             return;
         }
-        _selectedIndex = 0;
 
-        RefreshAllSlots(_mode);
         ApplySelection();
         _registration.Push(this);
     }
@@ -134,7 +139,6 @@ public class UI_SaveSlotPopup : UI_Popup, IKeyboardControllable
     {
         for (int i = 0; i < _slotItems.Count; i++)
         {
-            _slotItems[i].Init(i, ESlotPanelMode.Continue);
             _slotItems[i].OnClicked += OnSlotClicked;
         }
     }

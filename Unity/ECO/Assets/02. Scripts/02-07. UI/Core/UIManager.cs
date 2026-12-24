@@ -144,7 +144,7 @@ public class UIManager : MonoBehaviourSingleton<UIManager>
         // 팝업이 열려있다면 최상단 팝업 닫기
         if (PopupHandler != null && PopupHandler.HasPopups)
         {
-            PopupHandler.CloseLatestPopup();
+            PopupHandler.HandleEscape();
         }
         // 팝업이 없다면 일시정지 메뉴 열기 (인게임 플레이 중일 때만 허용)
         else if (_isGameplayScene)

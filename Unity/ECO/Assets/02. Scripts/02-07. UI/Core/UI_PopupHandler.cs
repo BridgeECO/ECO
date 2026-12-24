@@ -58,6 +58,23 @@ public class UI_PopupHandler
         }
     }
 
+    // 닫을지 먼저 물어봐야 하는 팝업이 있으므로 바로 닫지 않고 최상단 팝업에 맡긴다.
+    public void HandleEscape()
+    {
+        if (_isClosing)
+        {
+            return;
+        }
+
+        if (_popups.TryPeek(out UI_Popup latestPopup) && latestPopup != null)
+        {
+            latestPopup.HandleEscape();
+            return;
+        }
+
+        CloseLatestPopup();
+    }
+
     public void CloseLatestPopup()
     {
         if (_isClosing) return;
