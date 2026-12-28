@@ -32,14 +32,19 @@ public class EnergyCore : MonoBehaviour, IEnergyReceiver
     private SpriteRenderer _spriteRenderer;
     private Color _activeColor = Color.yellow;
     private Color _deactiveColor;
-    private bool _isActive;
+    private EnergyCoreSupplyCounter _supplyCounter = new EnergyCoreSupplyCounter();
     private CoreSnapCoordinator _snapCoordinator;
 
     public Transform ActivationPosition => _activationPosition;
     public Transform DeactivationPosition => _deactivationPosition;
     public IReadOnlyList<TerrainObject> RegisteredTerrains => _registeredTerrains;
     public IReadOnlyList<SnapPoint> SnapPoints => _snapPoints;
-    public bool IsActive => _isActive;
+
+    // 지금 이 코어에 에너지를 공급 중인 에너지원 수.
+    public int EnergyCount => _supplyCounter.SupplierCount;
+
+    // 기획서는 에너지가 하나도 없느냐, 하나 이상이냐로만 켜짐을 가른다.
+    public bool IsActive => 0 < EnergyCount;
 
     // 스냅포인트가 있는 이동형 코어에만 있다. 없으면 null이다.
     public CoreSnapCoordinator SnapCoordinator => _snapCoordinator;
@@ -95,19 +100,32 @@ public class EnergyCore : MonoBehaviour, IEnergyReceiver
 #endif
     }
 
+    // 출처를 모르는 신호는 코어 자신을 공급자 하나로 센다.
     public void SetEnergyActive(bool isActive)
     {
-        bool isChanged = _isActive != isActive;
-        _isActive = isActive;
+        SetEnergySupplied(this, isActive);
+    }
+
+    public void SetEnergySupplied(object supplier, bool isSupplied)
+    {
+        bool isActiveBefore = IsActive;
+        _supplyCounter.SetSupplied(supplier, isSupplied);
+        if (isActiveBefore == IsActive)
+        {
+            return;
+        }
+        ApplyActiveChanged(IsActive);
+    }
+
+    // 에너지가 1개와 2개 사이를 오갈 때 지형에 다시 신호를 보내면 경로 이동 기믹이 순회를 새로 시작하므로,
+    // 0개와 1개 이상 사이에서 켜짐이 바뀔 때만 지형, 효과음, 알림에 전달한다.
+    private void ApplyActiveChanged(bool isActive)
+    {
         _spriteRenderer.color = isActive ? _activeColor : _deactiveColor;
 
         // 지형에 전달하기 전에 움직이던 지형을 기억해 두어야, 이번 신호로 멈춘 지형만 스냅포인트에 안착시킬 수 있다.
-        if (isChanged)
-        {
-            _snapCoordinator?.CaptureMovingTerrains();
-        }
+        _snapCoordinator?.CaptureMovingTerrains();
 
-        // 리스폰 리셋으로 지형만 먼저 꺼진 경우에도 코어 상태에 다시 맞추도록 매번 전달한다.
         for (int i = 0; i < _registeredTerrains.Count; i++)
         {
             if (_registeredTerrains[i] == null)
@@ -115,11 +133,6 @@ public class EnergyCore : MonoBehaviour, IEnergyReceiver
                 continue;
             }
             _registeredTerrains[i].SetEnergyActive(isActive);
-        }
-
-        if (!isChanged)
-        {
-            return;
         }
 
         _snapCoordinator?.SettleStoppedTerrains();

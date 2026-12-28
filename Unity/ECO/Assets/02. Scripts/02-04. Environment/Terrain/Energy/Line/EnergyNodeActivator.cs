@@ -11,11 +11,20 @@ public class EnergyNodeActivator
     private List<int> _receiverPathIndices = new List<int>();
     private IReadOnlyList<EnergyLineBranchPath> _paths;
 
-    public void Init(IReadOnlyList<EnergyLineBranchPath> paths)
+    // 코어가 공급자를 구분하는 열쇠로만 쓰고 멤버에 접근하지 않는다.
+    // 에너지원 없이 코드로 켜는 선(보스 컷신 등)은 선 자신이 공급자다.
+    private object _defaultSupplier;
+    private object _supplySource;
+
+    private object Supplier => ReferenceEquals(_supplySource, null) ? _defaultSupplier : _supplySource;
+
+    // 에너지원의 Awake가 먼저 돌아 받아 둔 에너지원은 지우지 않는다.
+    public void Init(IReadOnlyList<EnergyLineBranchPath> paths, object defaultSupplier)
     {
         _receiverNodes.Clear();
         _receiverPathIndices.Clear();
         _paths = paths;
+        _defaultSupplier = defaultSupplier;
 
         for (int i = 0; i < paths.Count; i++)
         {
@@ -31,6 +40,11 @@ public class EnergyNodeActivator
         }
     }
 
+    public void SetSupplySource(object supplySource)
+    {
+        _supplySource = supplySource;
+    }
+
     public void Refresh(IReadOnlyList<EnergySegment> segments)
     {
         for (int i = 0; i < _receiverNodes.Count; i++)
@@ -43,7 +57,7 @@ public class EnergyNodeActivator
             }
 
             node.IsActiveInternal = isActive;
-            node.EnergyReceiver.SetEnergyActive(isActive);
+            node.EnergyCore.SetEnergySupplied(Supplier, isActive);
         }
     }
 
@@ -58,7 +72,7 @@ public class EnergyNodeActivator
             }
 
             node.IsActiveInternal = false;
-            node.EnergyReceiver.SetEnergyActive(false);
+            node.EnergyCore.SetEnergySupplied(Supplier, false);
         }
     }
 

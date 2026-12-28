@@ -70,7 +70,7 @@ public class EnergySource : MonoBehaviour, IResettable
 
     private void Awake()
     {
-        _supplyOutput.Init(_connectedLines, _spriteView, _sfxAudioSource);
+        _supplyOutput.Init(_connectedLines, _spriteView, _sfxAudioSource, this);
     }
 
     private void OnEnable()

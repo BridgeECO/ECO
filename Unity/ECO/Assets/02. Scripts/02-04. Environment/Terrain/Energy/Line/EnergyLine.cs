@@ -86,6 +86,12 @@ public class EnergyLine : MonoBehaviour
         _segmentController.StopCurrentSegmentImmediately();
     }
 
+    // 코어는 에너지원 기준으로 에너지 개수를 센다. 에너지원과 선의 Awake 순서와 상관없이 받은 에너지원을 쓴다.
+    public void SetSupplySource(EnergySource source)
+    {
+        _nodeActivator.SetSupplySource(source);
+    }
+
     // 처음부터 공급 중인 에너지원은 흘려보내는 연출 없이 선을 가득 채운 채로 시작한다.
     public void FillImmediately()
     {
@@ -175,7 +181,7 @@ public class EnergyLine : MonoBehaviour
         {
             Debug.LogWarning($"[EnergyLine] {name}의 {_graph.InvalidBranchIndices[i]}번 분기는 분기점이 앞선 경로 위에 없어 무시합니다.", this);
         }
-        _nodeActivator.Init(_graph.Paths);
+        _nodeActivator.Init(_graph.Paths, this);
         _segmentController.Init(_graph.Paths.Count);
         _blocker.Init(_blockReferenceRenderer);
     }
