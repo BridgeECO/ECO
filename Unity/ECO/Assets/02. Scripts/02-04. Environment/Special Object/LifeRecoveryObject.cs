@@ -1,5 +1,7 @@
 public class LifeRecoveryObject : SpecialObjectBase
 {
+    private const int AMOUNT_RECOVERY = 30;
+
     protected override void Interact()
     {
         base.Interact();
@@ -7,7 +9,7 @@ public class LifeRecoveryObject : SpecialObjectBase
         {
             SoundManager.Instance.PlayWorldSfx(ESfxClip.SE_SO_HealingObject, transform);
         }
-        LifeManager.Instance.Recover();
+        LifeManager.Instance.Recover(AMOUNT_RECOVERY);
         SetState(false);
     }
 

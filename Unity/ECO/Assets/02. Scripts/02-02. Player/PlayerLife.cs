@@ -6,6 +6,8 @@ using VInspector;
 
 public class PlayerLife : MonoBehaviour
 {
+    private const int DAMAGE_OBSTACLE = 30;
+
     [Foldout("Hierarchy")]
     [SerializeField]
     private Collider2D _bodyCollider;
@@ -17,7 +19,7 @@ public class PlayerLife : MonoBehaviour
 
     // PlayerDied부터 PlayerRespawned까지 참이다. 그사이에 들어온 즉사·피해는 이미 시작된 사망에 딸린 것이라 버린다.
     private bool _isDying;
-    // 마지막 목숨을 잃는 피해면 LifeManager가 PlayerDied를 이 호출 안에서 곧바로 보낸다.
+    // HP를 0으로 만드는 피해면 LifeManager가 PlayerDied를 이 호출 안에서 곧바로 보낸다.
     private bool _isTakingDamage;
 
     private void Awake()
@@ -90,7 +92,7 @@ public class PlayerLife : MonoBehaviour
     }
 
     /// <summary>
-    /// 즉사 판정. 남은 목숨과 데미지 무적에 관계없이 사망시킨다.
+    /// 즉사 판정. 남은 HP와 데미지 무적에 관계없이 사망시킨다.
     /// </summary>
     /// <param name="playerCollider">닿은 플레이어 쪽 콜라이더</param>
     /// <param name="killer">닿은 상대 콜라이더. 둘 사이에 피격 이펙트를 띄운다.</param>
@@ -134,7 +136,7 @@ public class PlayerLife : MonoBehaviour
         _invincibility.Begin();
 
         _isTakingDamage = true;
-        LifeManager.Instance.TakeDamage();
+        LifeManager.Instance.TakeDamage(DAMAGE_OBSTACLE);
         _isTakingDamage = false;
     }
 

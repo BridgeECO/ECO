@@ -4,7 +4,7 @@ using VInspector;
 
 /// <summary>
 /// 플레이어가 통과하는 즉시 게임을 저장하는 체크포인트.
-/// Room 경계와 무관하게 배치할 수 있으며, 통과할 때마다 라이프를 최대치로 회복시킨다.
+/// Room 경계와 무관하게 배치할 수 있으며, 처음 통과할 때 HP를 최대치로 회복시킨다.
 /// 소속 Room은 부모 Room이 Awake에서 InitRoom으로 주입한다.
 /// </summary>
 [RequireComponent(typeof(Collider2D))]
@@ -26,8 +26,7 @@ public class SavePoint : MonoBehaviour
     public int OrderInRoom => _orderInRoom;
 
     // 한 번 발동한 세이브 포인트는 비활성 상태가 되어 다시 발동하지 않는다.
-    // 리스폰 라이프(2개)로 되살아난 뒤 같은 세이브 포인트를 다시 지나면
-    // 최대치로 회복되어 버려 리스폰 페널티가 사라지기 때문이다.
+    // 이미 지난 세이브 포인트로 되돌아가 다시 지나는 것만으로 HP를 다시 채우지 못하게 하기 위해서다.
     // Room.ResetRoom의 대상이 아니므로 사망해도 이 상태는 유지된다.
     public bool IsUsed { get; private set; }
 
@@ -46,7 +45,7 @@ public class SavePoint : MonoBehaviour
             return;
         }
 
-        // 통과 사실만 발행한다. 리스폰 중 재발동 억제와 저장/라이프 회복 처리는
+        // 통과 사실만 발행한다. 리스폰 중 재발동 억제, 저장, HP 회복 처리는
         // RespawnManager가 구독해 판단하고, 수락 시 SetUsed를 호출한다.
         // (SavePoint가 매니저들을 직접 호출하지 않기 위한 구조)
         EventManager.Instance.BroadcastEvent(EEventType.SavePointReached, this);

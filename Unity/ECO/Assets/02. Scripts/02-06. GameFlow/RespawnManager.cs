@@ -63,12 +63,12 @@ public class RespawnManager : MonoBehaviourSingleton<RespawnManager>
         TeleportPlayer(info.Position);
     }
 
-    // 세이브 포인트 통과 이벤트를 수락할지 판단하고, 수락 시 사용 처리·저장·라이프 회복을 수행한다.
+    // 세이브 포인트 통과 이벤트를 수락할지 판단하고, 수락 시 사용 처리, 저장, HP 회복을 수행한다.
     private void OnSavePointReached(SavePoint savePoint)
     {
         // 리스폰은 플레이어를 세이브 포인트 트리거 위로 텔레포트시키므로 페이드 도중 재발동한다.
-        // 막지 않으면 리스폰 목숨이 곧바로 최대치로 덮어써진다. 지금은 둘 다 3개라 티가 나지 않지만,
-        // 리스폰 목숨을 최대치보다 적게 바꾸면 하트 연출이 튄다.
+        // 막지 않으면 리스폰 HP가 곧바로 최대치로 덮어써진다. 지금은 리스폰 HP와 최대치가 같아 티가 나지 않지만,
+        // 리스폰 HP를 최대치보다 적게 바꾸면 HP 표시가 튄다.
         if (IsRespawning)
         {
             return;
