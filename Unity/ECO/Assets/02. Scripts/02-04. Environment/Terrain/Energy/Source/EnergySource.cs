@@ -43,6 +43,18 @@ public class EnergySource : MonoBehaviour, IResettable
     [SerializeField]
     private float _cutoffDuration = 3f;
 
+    [ShowIf(nameof(_supplyPattern), EEnergySupplyPattern.Irregular)]
+    [Tooltip("공급 구간과 차단 구간의 평균 길이(초)입니다.")]
+    [Min(0.1f)]
+    [SerializeField]
+    private float _averageSupplyDuration = 0.1f;
+
+    [ShowIf(nameof(_supplyPattern), EEnergySupplyPattern.Irregular)]
+    [Tooltip("구간 길이가 평균에서 벗어나는 정도(초)입니다. 구간마다 평균 ± 이 값 안에서 고르게 정합니다.")]
+    [Min(0f)]
+    [SerializeField]
+    private float _durationDeviation;
+
     private EnergySupplyCycle _supplyCycle = new EnergySupplyCycle();
     private EnergySupplyOutput _supplyOutput = new EnergySupplyOutput();
     private EnergySupplyRule _supplyRule = new EnergySupplyRule();
@@ -53,6 +65,8 @@ public class EnergySource : MonoBehaviour, IResettable
     public EEnergySupplyPattern SupplyPattern => _supplyPattern;
     public bool IsActiveOnStart => _isActiveOnStart;
     public bool IsSupplying => _supplyOutput.IsSupplying;
+
+    private bool IsCyclePattern => _supplyPattern == EEnergySupplyPattern.Periodic || _supplyPattern == EEnergySupplyPattern.Irregular;
 
     private void Awake()
     {
@@ -74,7 +88,7 @@ public class EnergySource : MonoBehaviour, IResettable
         }
 
         _supplyOutput.RefreshSfx();
-        if (!_supplyRule.IsDeviceActive || _supplyPattern != EEnergySupplyPattern.Periodic)
+        if (!_supplyRule.IsDeviceActive || !IsCyclePattern)
         {
             return;
         }
@@ -127,8 +141,19 @@ public class EnergySource : MonoBehaviour, IResettable
     private void ApplyInitialSupply()
     {
         _isInitPending = false;
-        _supplyCycle.Init(_supplyDuration, _cutoffDuration);
-        _supplyOutput.SetInitialSupply(EvaluateSupply(), _supplyPattern == EEnergySupplyPattern.Periodic);
+        InitSupplyCycle();
+        _supplyOutput.SetInitialSupply(EvaluateSupply(), IsCyclePattern);
+    }
+
+    // 기획서는 불규칙 방식의 공급 구간과 차단 구간을 같은 평균과 표준편차 범위로 정한다.
+    private void InitSupplyCycle()
+    {
+        if (_supplyPattern == EEnergySupplyPattern.Irregular)
+        {
+            _supplyCycle.Init(_averageSupplyDuration, _averageSupplyDuration, _durationDeviation);
+            return;
+        }
+        _supplyCycle.Init(_supplyDuration, _cutoffDuration, 0f);
     }
 
     private bool EvaluateSupply()

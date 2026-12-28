@@ -55,6 +55,7 @@ public class EnergySupplyRule
 
         switch (pattern)
         {
+            case EEnergySupplyPattern.Irregular:
             case EEnergySupplyPattern.Periodic:
                 return isCycleSupplying;
             case EEnergySupplyPattern.Switch:
