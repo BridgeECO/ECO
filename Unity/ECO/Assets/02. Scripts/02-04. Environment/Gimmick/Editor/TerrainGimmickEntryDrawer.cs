@@ -5,7 +5,7 @@ using UnityEngine;
 public class TerrainGimmickEntryDrawer : PropertyDrawer
 {
     // 드로어가 GUIContent 라벨을 직접 주면 필드의 [Tooltip]이 뜨지 않아 툴팁을 여기서 넘긴다.
-    private const string BELT_SPEED_TOOLTIP = "벨트가 미는 추가 속도. 벨트 위에서 걸을 때 더해지는 값과 점프할 때 공중으로 한 번 넘어가는 값, 옆면에 붙어 벽타기 하는 동안 세로로 더해지는 값도 이 값이다. 음수면 반대쪽으로 민다.";
+    private const string BELT_SPEED_TOOLTIP = "벨트가 미는 추가 속도. 벨트 위에서 걸을 때 더해지는 값과 점프할 때 공중으로 한 번 넘어가는 값, 옆면에 붙어 벽타기 하는 동안 세로로 더해지는 값도 이 값이다. 다만 벨트 위에서 미는 쪽과 반대로 걸으면 절반만 더해지고, 이때 점프하면 넘어가는 값도 절반이다. 음수면 반대쪽으로 민다.";
 
     public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
     {
