@@ -13,11 +13,12 @@ public class EnergySupplyOutput
 
     public bool IsSupplying { get; private set; }
 
-    public void Init(IReadOnlyList<EnergyLine> lines, SwitchSpriteView spriteView, AudioSource sfxAudioSource)
+    public void Init(IReadOnlyList<EnergyLine> lines, SwitchSpriteView spriteView, AudioSource sfxAudioSource, EnergySource owner)
     {
         _lines = lines;
         _spriteView = spriteView;
         _supplySfx.Init(lines, sfxAudioSource);
+        InitSupplySource(owner);
     }
 
     // 흐름이 선 끝까지 퍼졌는지 매 프레임 보고, 다 퍼졌으면 지속음을 멈춘다.
@@ -89,6 +90,18 @@ public class EnergySupplyOutput
             if (_lines[i] != null)
             {
                 _lines[i].ResetEnergy();
+            }
+        }
+    }
+
+    // 코어가 에너지 개수를 에너지원 기준으로 세도록, 선마다 이 에너지원을 알려 둔다.
+    private void InitSupplySource(EnergySource owner)
+    {
+        for (int i = 0; i < _lines.Count; i++)
+        {
+            if (_lines[i] != null)
+            {
+                _lines[i].SetSupplySource(owner);
             }
         }
     }

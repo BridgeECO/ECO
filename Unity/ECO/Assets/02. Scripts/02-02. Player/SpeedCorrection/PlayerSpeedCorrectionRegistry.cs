@@ -8,6 +8,9 @@ public class PlayerSpeedCorrectionRegistry
 {
     private const int MAX_CORRECTION_SOURCES = 4;
 
+    // 액션 30판 〔보정-3b〕: 보정이 실제로 미는 쪽의 반대로 움직이면 추가 속도의 절반만큼만 빼진다.
+    private const float REVERSE_CORRECTION_RATIO = 0.5f;
+
     private PlayerSpeedCorrection[] _corrections = new PlayerSpeedCorrection[MAX_CORRECTION_SOURCES];
     private int _correctionCount;
     private bool _hasLoggedOverflow;
@@ -91,16 +94,16 @@ public class PlayerSpeedCorrectionRegistry
         return sum;
     }
 
-    // 좌측 보정은 왼쪽 이동을 세기만큼 빠르게, 오른쪽 이동을 세기만큼 느리게 만든다.
-    // 부호를 붙여 풀면 두 경우 모두 속도에 -세기를 더한 것과 같아, 가로 방향 3종이 가산항 하나로 환원된다.
+    // 좌측 보정은 플레이어를 -세기로, 우측 보정은 +세기로 민다.
+    // 미는 쪽으로 움직이거나 서 있으면 미는 값을 전부 더하고, 반대쪽으로 움직이면 그 절반만 더한다.
     private float ResolveValue(PlayerSpeedCorrection correction, float horizontalInput)
     {
         switch (correction.Direction)
         {
             case ESpeedCorrectionDirection.Left:
-                return -correction.Magnitude;
+                return ResolvePushValue(-correction.Magnitude, horizontalInput);
             case ESpeedCorrectionDirection.Right:
-                return correction.Magnitude;
+                return ResolvePushValue(correction.Magnitude, horizontalInput);
             case ESpeedCorrectionDirection.Both:
                 // 양방향은 이동 방향 쪽으로 세기를 더한다. Mathf.Sign(0f)이 1f라 가만히 선 플레이어를
                 // 밀어버리므로 부호 함수 대신 입력을 그대로 곱한다.
@@ -110,6 +113,16 @@ public class PlayerSpeedCorrectionRegistry
                 // 위, 아래는 세로 합(ResolveVerticalSum)에만 들어간다.
                 return 0f;
         }
+    }
+
+    // 세기가 음수면 미는 쪽도 뒤집히므로, 방향 칸이 아니라 미는 값의 부호로 반대쪽 이동을 가른다.
+    private float ResolvePushValue(float pushValue, float horizontalInput)
+    {
+        if (horizontalInput * pushValue < 0f)
+        {
+            return pushValue * REVERSE_CORRECTION_RATIO;
+        }
+        return pushValue;
     }
 
     private float ResolveVerticalValue(PlayerSpeedCorrection correction)

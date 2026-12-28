@@ -118,7 +118,7 @@ public static class EnergySupplyValidator
         return 0;
     }
 
-    // 스위치형이 아닌 에너지원은 꺼진 채 시작할 때만 스위치에 반응한다. 스위치가 처음 작동하면 켜지고 그 뒤로는 패턴대로 공급한다.
+    // 스위치형이 아닌 에너지원은 꺼진 채 시작할 때만 스위치에 반응한다. 스위치가 작동하는 동안만 패턴대로 공급한다.
     private static int ReportSwitchResponse(EnergySource source, int switchCount)
     {
         if (source.SupplyPattern == EEnergySupplyPattern.Switch)
