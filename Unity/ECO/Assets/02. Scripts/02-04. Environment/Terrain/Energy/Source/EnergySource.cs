@@ -24,7 +24,7 @@ public class EnergySource : MonoBehaviour, IResettable
     [SerializeField]
     private EEnergySupplyPattern _supplyPattern = EEnergySupplyPattern.Always;
 
-    [Tooltip("끄면 처음에는 공급하지 않다가, 연결된 스위치가 처음 작동할 때부터 Supply Pattern을 따릅니다. 리스폰하면 다시 꺼진 채 시작합니다.")]
+    [Tooltip("끄면 연결된 스위치가 작동하는 동안만 Supply Pattern대로 공급하고, 작동이 끝나면 멈춥니다. Switch 패턴은 처음 작동한 뒤로 작동 여부를 따릅니다. 리스폰하면 다시 꺼진 채 시작합니다.")]
     [SerializeField]
     private bool _isActiveOnStart = true;
 
@@ -109,7 +109,7 @@ public class EnergySource : MonoBehaviour, IResettable
 
     public void SetSwitchSignal(Object sender, bool isOperated)
     {
-        if (_supplyRule.SetSwitchSignal(sender, isOperated))
+        if (_supplyRule.SetSwitchSignal(sender, isOperated, _supplyPattern))
         {
             _supplyCycle.Restart();
         }
