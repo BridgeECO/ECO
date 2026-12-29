@@ -57,7 +57,7 @@ public class UI_LifeDisplay : MonoBehaviour
     #region Event Handlers
     private void OnLifeChanged()
     {
-        int currentLife = LifeManager.Instance.CurrentLife;
+        int currentLife = LifeManager.Instance.CurrentHP;
         int previousLife = _previousLife;
         _previousLife = currentLife;
 
@@ -96,7 +96,7 @@ public class UI_LifeDisplay : MonoBehaviour
             return;
         }
 
-        _previousLife = LifeManager.Instance.CurrentLife;
+        _previousLife = LifeManager.Instance.CurrentHP;
         EventManager.Instance.AddEventListener(EEventType.LifeChanged, OnLifeChanged);
         _isInitialized = true;
 
@@ -105,7 +105,7 @@ public class UI_LifeDisplay : MonoBehaviour
 
     private void RefreshLifeDisplay()
     {
-        int currentLife = LifeManager.Instance.CurrentLife;
+        int currentLife = LifeManager.Instance.CurrentHP;
         CancellationToken token = gameObject.GetCancellationTokenOnDestroy();
         for (int i = 0; i < _iconAnimators.Length; i++)
         {
